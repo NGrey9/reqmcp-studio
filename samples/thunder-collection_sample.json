@@ -1,0 +1,46 @@
+{
+  "clientName": "Thunder Client",
+  "collectionName": "Sample Billing API",
+  "dateExported": "2026-12-26T00:00:00.000Z",
+  "version": "1.2",
+  "folders": [
+    { "_id": "fld-invoices", "name": "Invoices", "containerId": "" }
+  ],
+  "requests": [
+    {
+      "_id": "req-list-invoices",
+      "containerId": "fld-invoices",
+      "name": "List Invoices",
+      "url": "{{BASE_URL}}/v1/invoices",
+      "method": "GET",
+      "headers": [
+        { "name": "Accept", "value": "application/json" }
+      ],
+      "params": [
+        { "name": "limit", "value": "10" }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{API_TOKEN}}"
+      },
+      "tests": [
+        { "type": "res-code", "action": "equal", "value": "200" },
+        { "type": "res-time", "action": "<", "value": "1500" }
+      ]
+    },
+    {
+      "_id": "req-create-invoice",
+      "containerId": "fld-invoices",
+      "name": "Create Invoice",
+      "url": "{{BASE_URL}}/v1/invoices",
+      "method": "POST",
+      "headers": [
+        { "name": "Content-Type", "value": "application/json" }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\"customer\":\"acme\",\"amount\":2900}"
+      }
+    }
+  ]
+}

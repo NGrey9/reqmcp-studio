@@ -1,0 +1,15 @@
+{
+  "name": "@reqmcp/core",
+  "version": "1.0.0",
+  "description": "Zero-dependency Git-native HTTP/GraphQL runner, Native MCP Server Inspector, OpenAPI 3.x contract diff, and Thunder Client / Postman v2.1 importer.",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "license": "MIT",
+  "files": [
+    "dist",
+    "package.json"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json"
+  }
+}

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ReqMCP Studio — Git-Native API, OpenAPI &amp; Native MCP Inspector for VS Code, Cursor &amp; VSCodium</title>
+  <meta name="description" content="Zero-paywall Git-native REST, GraphQL, OpenAPI 3.x Contract Diff &amp; Native MCP Server Inspector for VS Code, Cursor, VSCodium, Windsurf &amp; WSL. 1-click Thunder Client &amp; Postman import." />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <nav class="topbar">
+    <div class="container topbar-inner">
+      <a class="logo" href="./index.html">
+        <span class="logo-mark">&gt;_</span>
+        <span>ReqMCP Studio</span>
+      </a>
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#compare">vs Thunder Client</a>
+        <a href="#pricing">Pricing</a>
+        <a href="https://github.com/NGrey9/reqmcp-studio" rel="noopener noreferrer">GitHub</a>
+        <a href="./privacy.html">Privacy</a>
+        <a class="btn btn-primary" href="#pricing">Get Started Free</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero container">
+    <span class="eyebrow">VS Code · Cursor · VSCodium · Windsurf · WSL · CLI</span>
+    <h1>The Git-Native API &amp; MCP Server Studio Without Per-IDE Paywalls</h1>
+    <p class="lead">
+      Store REST, GraphQL &amp; Model Context Protocol (MCP) tests cleanly inside your repository (<code>.reqmcp/*.reqmcp.json</code>).
+      Inspect live <code>stdio</code> &amp; Streamable HTTP MCP servers, catch breaking OpenAPI 3.x diffs in CI, and migrate from Thunder Client or Postman in one click.
+    </p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#pricing">Install Free Core ($0 Forever)</a>
+      <a class="btn btn-secondary" href="#compare">See Thunder Client Comparison</a>
+    </div>
+
+    <div class="code-banner">
+      <div><span class="comment"># 1-click migration from Thunder Client or Postman v2.1 (auto-strips secrets)</span></div>
+      <div><span class="cmd">$ reqmcp import --from thunder thunder-collection_api.json</span></div>
+      <br />
+      <div><span class="comment"># Inspect any local stdio or Streamable HTTP MCP server right from your repo</span></div>
+      <div><span class="cmd">$ reqmcp mcp-inspect --cmd "node ./mcp-server.mjs" --call search_docs --args '{"q":"auth"}'</span></div>
+      <br />
+      <div><span class="comment"># Gate pull requests against breaking OpenAPI 3.x contract changes + JUnit XML</span></div>
+      <div><span class="cmd">$ reqmcp diff openapi-v1.json openapi-v2.json --junit reports/contract-diff.xml</span></div>
+    </div>
+  </header>
+
+  <section id="features" class="band">
+    <div class="container">
+      <h2>Built for Modern API &amp; AI Tool Engineers</h2>
+      <p class="sub">Zero forced cloud sync, zero hidden telemetry, zero subscription fatigue.</p>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Git-Native .reqmcp Collections</h3>
+          <p>Clean, diffable JSON collections right beside your source code. Secrets stay strictly in local <code>.env</code> or VS Code SecretStorage and are actively blocked from leaking into Git.</p>
+        </div>
+        <div class="card">
+          <h3>Native MCP Server Inspector</h3>
+          <p>Spawn <code>stdio</code> MCP servers or connect via Streamable HTTP (JSON &amp; SSE). Inspect <code>tools</code>, <code>resources</code>, <code>prompts</code>, invoke <code>tools/call</code>, and audit raw JSON-RPC wire traces with zero zombie processes.</p>
+        </div>
+        <div class="card">
+          <h3>OpenAPI 3.x Contract Diff</h3>
+          <p>Detect removed endpoints, new required fields, type changes, and narrowed enums as <strong>BREAKING</strong> vs <strong>NON-BREAKING</strong> — plus live response schema validation and SARIF / JUnit CI output.</p>
+        </div>
+        <div class="card">
+          <h3>1-Click Thunder &amp; Postman Import</h3>
+          <p>Bring over folders, headers, auth, bodies, assertions, environments, and <code>{{variables}}</code> from Thunder Client and Postman v2.1 in seconds.</p>
+        </div>
+        <div class="card">
+          <h3>Works Everywhere You Code</h3>
+          <p>Runs smoothly on Visual Studio Code, Cursor, VSCodium, Windsurf, Antigravity, code-server, and Remote WSL — never paywalling your editor choice.</p>
+        </div>
+        <div class="card">
+          <h3>CI-Ready CLI &amp; SSRF Guard</h3>
+          <p>Execute collections headless in GitHub Actions or GitLab CI with <code>reqmcp run --ssrf-guard --junit</code>, accurate TTFB/total latency metrics, and exit codes 0/1.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="compare" class="band">
+    <div class="container">
+      <h2>Why Developers Switch from Thunder Client</h2>
+      <p class="sub">Core local developer workflows belong in your Git repository, not behind a per-seat monthly paywall.</p>
+      <table class="compare">
+        <thead>
+          <tr>
+            <th>Capability</th>
+            <th>ReqMCP Studio</th>
+            <th>Thunder Client (Free)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Works in Cursor, VSCodium, Windsurf &amp; WSL</td>
+            <td class="yes">Free Forever ($0)</td>
+            <td class="no">Blocked — Paid Subscription Required</td>
+          </tr>
+          <tr>
+            <td>Git-Native Collections in Repository</td>
+            <td class="yes">Free Forever ($0)</td>
+            <td class="no">Paid Tier ($3–$16/user/mo)</td>
+          </tr>
+          <tr>
+            <td>Native MCP Server Inspector (stdio + HTTP)</td>
+            <td class="yes">Built-In &amp; Free Core</td>
+            <td class="no">Not Available</td>
+          </tr>
+          <tr>
+            <td>OpenAPI 3.x Breaking-Change Diff + SARIF/JUnit</td>
+            <td class="yes">$29 One-Time / $49/yr Team CI</td>
+            <td class="no">Not Available</td>
+          </tr>
+          <tr>
+            <td>Automatic Secret-Leak Guard before Git Save</td>
+            <td class="yes">Built-In</td>
+            <td class="no">Manual</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="pricing" class="band">
+    <div class="container">
+      <h2>Simple, Honest Pricing — Zero Per-Seat Tax</h2>
+      <p class="sub">Published &amp; operated by <strong>VeriStack Studio (ngrey9-studio)</strong>. Payments &amp; global VAT/Sales Tax are securely processed by <strong>Polar.sh</strong> (Merchant of Record). Covered by a 14-day refund policy.</p>
+      <div class="pricing-grid">
+        <div class="price-card">
+          <div class="price-tier">Free Core</div>
+          <div class="price-amount">$0</div>
+          <div class="price-sub">Free forever · MIT Core · No account required</div>
+          <ul class="price-list">
+            <li>Unlimited local Git collections (.reqmcp &amp; .http)</li>
+            <li>VS Code, Cursor, VSCodium, Windsurf &amp; WSL</li>
+            <li>REST &amp; GraphQL runner + assertions</li>
+            <li>Native MCP Server Inspector (stdio &amp; HTTP)</li>
+            <li>1-click Thunder Client &amp; Postman v2.1 import</li>
+            <li>Local .env &amp; SecretStorage zero-leak masking</li>
+          </ul>
+          <a class="btn btn-secondary" href="https://github.com/NGrey9/reqmcp-studio" rel="noopener noreferrer">Get Free Core on GitHub / Open VSX</a>
+        </div>
+
+        <div class="price-card featured">
+          <div class="price-tier">Indie Pro</div>
+          <div class="price-amount">$29</div>
+          <div class="price-sub">One-time payment · v1.x lifetime license · No subscription</div>
+          <ul class="price-list">
+            <li>Everything in Free Core</li>
+            <li>OpenAPI 3.0 / 3.1 Breaking-Change Contract Diff</li>
+            <li>MCP Tool Schema Breaking-Change Diff</li>
+            <li>Live Response vs OpenAPI Schema Validation</li>
+            <li>Multi-language Codegen (curl, fetch, Python, Rust)</li>
+            <li>Instant Polar.sh License Key (<code>REQMCP-</code>) delivered by email</li>
+          </ul>
+          <a class="btn btn-primary" data-polar-checkout="indie-pro" data-polar-product-id="64ebc687-cb3e-4521-b8bd-a2f092789e53" href="https://buy.polar.sh/polar_cl_h5maDK7K2JyWm8ktN55I0OWttdWpZ0AmDSzwc0XtGQt" rel="noopener noreferrer">Buy Indie Pro — $29 Once</a>
+        </div>
+
+        <div class="price-card">
+          <div class="price-tier">Team CI Pack</div>
+          <div class="price-amount">$49<span style="font-size:18px;font-weight:500;color:var(--muted);">/yr</span></div>
+          <div class="price-sub">Unlimited seats &amp; repos · Flat annual price</div>
+          <ul class="price-list">
+            <li>Everything in Indie Pro for your entire engineering team</li>
+            <li>Unlimited headless CLI runners in GitHub Actions / GitLab CI</li>
+            <li>JUnit XML &amp; SARIF 2.1.0 Code Scanning exports</li>
+            <li>CI SSRF Guard &amp; automated PR contract gates</li>
+            <li>Instant Polar.sh Team License Key (<code>REQMCP-TEAM-</code>) + VAT/GST invoices</li>
+          </ul>
+          <a class="btn btn-secondary" data-polar-checkout="team-ci" data-polar-product-id="a89c41f5-bc05-4693-bab3-49bea8026cab" href="https://buy.polar.sh/polar_cl_TtNUjskS84qjLJT0QkDkOc2zecuk8UCSAyBel0FlSPy" rel="noopener noreferrer">Get Team CI Pack — $49/yr</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>&copy; 2026 ReqMCP Studio — VeriStack Studio (ngrey9-studio). Merchant of Record checkout powered by Polar.sh.</div>
+      <div class="footer-links">
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./terms.html">Terms of Service</a>
+        <a href="./refund.html">Refund Policy</a>
+        <a href="https://github.com/NGrey9/reqmcp-studio" rel="noopener noreferrer">GitHub</a>
+        <a href="mailto:nguyennhanqng123@gmail.com">nguyennhanqng123@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

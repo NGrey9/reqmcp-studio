@@ -1,0 +1,11 @@
+node_modules/
+dist/
+dist-test/
+packages/*/dist/
+*.tsbuildinfo
+*.log
+.env*
+.reqmcp/*.secret.json
+.reqmcp/environments/*.local.json
+.DS_Store
+Thumbs.db

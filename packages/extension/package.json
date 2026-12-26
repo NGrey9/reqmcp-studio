@@ -1,0 +1,191 @@
+{
+  "name": "reqmcp-studio",
+  "displayName": "ReqMCP Studio — Git-Native API, OpenAPI & MCP Inspector",
+  "description": "Local-first, zero-paywall Git-native REST, GraphQL, OpenAPI 3.x Contract Diff & Native MCP Server Inspector for VS Code, Cursor, VSCodium, Windsurf & WSL. 1-click Thunder Client & Postman v2.1 import.",
+  "version": "1.0.0",
+  "publisher": "ngrey9-studio",
+  "license": "MIT",
+  "icon": "media/icon.png",
+  "homepage": "https://github.com/NGrey9/reqmcp-studio",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/NGrey9/reqmcp-studio.git"
+  },
+  "bugs": {
+    "url": "https://github.com/NGrey9/reqmcp-studio/issues"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Testing",
+    "Debuggers",
+    "Other"
+  ],
+  "keywords": [
+    "api client",
+    "rest",
+    "graphql",
+    "mcp",
+    "model context protocol",
+    "openapi",
+    "thunder client alternative",
+    "postman",
+    "git native",
+    "cursor",
+    "vscodium",
+    "wsl"
+  ],
+  "activationEvents": [
+    "onView:reqmcp.collections",
+    "onView:reqmcp.mcpServers",
+    "onCommand:reqmcp.openStudio",
+    "onCommand:reqmcp.runRequest",
+    "onCommand:reqmcp.runCollection",
+    "onCommand:reqmcp.inspectMcp",
+    "onCommand:reqmcp.importCollection",
+    "onCommand:reqmcp.diffOpenApi",
+    "onCommand:reqmcp.manageLicense",
+    "workspaceContains:**/.reqmcp/*.reqmcp.json"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "reqmcp-explorer",
+          "title": "ReqMCP Studio",
+          "icon": "media/activitybar.svg"
+        }
+      ]
+    },
+    "views": {
+      "reqmcp-explorer": [
+        {
+          "id": "reqmcp.collections",
+          "name": "Git Collections (.reqmcp)"
+        },
+        {
+          "id": "reqmcp.mcpServers",
+          "name": "MCP Servers"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "reqmcp.openStudio",
+        "title": "Open Studio",
+        "category": "ReqMCP"
+      },
+      {
+        "command": "reqmcp.runRequest",
+        "title": "Run Request",
+        "category": "ReqMCP"
+      },
+      {
+        "command": "reqmcp.runCollection",
+        "title": "Run Collection",
+        "category": "ReqMCP"
+      },
+      {
+        "command": "reqmcp.inspectMcp",
+        "title": "Inspect MCP Server",
+        "category": "ReqMCP"
+      },
+      {
+        "command": "reqmcp.importCollection",
+        "title": "Import Thunder Client / Postman v2.1",
+        "category": "ReqMCP"
+      },
+      {
+        "command": "reqmcp.diffOpenApi",
+        "title": "Diff OpenAPI 3.x Specs",
+        "category": "ReqMCP"
+      },
+      {
+        "command": "reqmcp.refreshTree",
+        "title": "Refresh Collections",
+        "category": "ReqMCP"
+      },
+      {
+        "command": "reqmcp.manageLicense",
+        "title": "Manage Indie Pro / Team CI License",
+        "category": "ReqMCP"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "reqmcp.openStudio",
+          "when": "view == reqmcp.collections",
+          "group": "navigation"
+        },
+        {
+          "command": "reqmcp.importCollection",
+          "when": "view == reqmcp.collections",
+          "group": "navigation"
+        },
+        {
+          "command": "reqmcp.refreshTree",
+          "when": "view == reqmcp.collections",
+          "group": "navigation"
+        },
+        {
+          "command": "reqmcp.inspectMcp",
+          "when": "view == reqmcp.mcpServers",
+          "group": "navigation"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "reqmcp.runRequest",
+          "when": "view == reqmcp.collections && viewItem == reqmcpRequest",
+          "group": "inline"
+        },
+        {
+          "command": "reqmcp.runCollection",
+          "when": "view == reqmcp.collections && viewItem == reqmcpCollection",
+          "group": "inline"
+        },
+        {
+          "command": "reqmcp.inspectMcp",
+          "when": "view == reqmcp.mcpServers && viewItem == reqmcpMcpServer",
+          "group": "inline"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "ReqMCP Studio",
+      "properties": {
+        "reqmcp.defaultEnvironment": {
+          "type": "string",
+          "default": "local",
+          "description": "Default environment profile name under .reqmcp/environments/."
+        },
+        "reqmcp.requestTimeoutMs": {
+          "type": "number",
+          "default": 30000,
+          "minimum": 500,
+          "maximum": 300000,
+          "description": "Default timeout in milliseconds for HTTP, GraphQL, and MCP requests."
+        },
+        "reqmcp.ssrfProtection": {
+          "type": "boolean",
+          "default": false,
+          "description": "Block requests to private/loopback IP ranges (recommended for untrusted CI runs, disabled by default for local dev)."
+        },
+        "reqmcp.polarOrganizationId": {
+          "type": "string",
+          "default": "dec0b75b-9869-4367-b52f-c90953d40fde",
+          "description": "Polar.sh Organization ID (VeriStack Studio / ngrey9-studio) used for optional Indie Pro / Team CI license key validation. Free Core never requires a license."
+        }
+      }
+    }
+  },
+  "dependencies": {
+    "@reqmcp/core": "1.0.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json"
+  }
+}

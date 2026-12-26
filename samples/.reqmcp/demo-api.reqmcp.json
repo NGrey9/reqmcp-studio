@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "1.0",
+  "id": "demo-api",
+  "name": "Demo API & GraphQL Collection",
+  "description": "Git-native sample collection with zero hardcoded secrets.",
+  "baseUrl": "{{BASE_URL}}",
+  "variables": {
+    "API_VERSION": "v1"
+  },
+  "secretRefs": [
+    "API_TOKEN"
+  ],
+  "requests": [
+    {
+      "id": "health-check",
+      "name": "Health Check",
+      "folder": "System",
+      "kind": "http",
+      "method": "GET",
+      "url": "/{{API_VERSION}}/health",
+      "headers": {
+        "Accept": "application/json"
+      },
+      "assertions": [
+        { "type": "status", "equals": 200 },
+        { "type": "jsonPath", "path": "$.status", "equals": "ok" },
+        { "type": "maxLatencyMs", "max": 2000 }
+      ]
+    },
+    {
+      "id": "list-users-gql",
+      "name": "GraphQL Current Viewer",
+      "folder": "GraphQL",
+      "kind": "graphql",
+      "method": "POST",
+      "url": "/graphql",
+      "auth": {
+        "type": "bearer",
+        "token": "{{API_TOKEN}}"
+      },
+      "body": {
+        "mode": "graphql",
+        "query": "query Viewer { viewer { id role } }"
+      },
+      "assertions": [
+        { "type": "status", "equals": 200 },
+        { "type": "jsonPath", "path": "$.data.viewer.role", "equals": "admin" }
+      ]
+    }
+  ]
+}

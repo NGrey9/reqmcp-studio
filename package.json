@@ -1,0 +1,28 @@
+{
+  "name": "reqmcp-studio-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ReqMCP Studio — Git-Native API, OpenAPI & Native MCP Server Studio for VS Code, Cursor, VSCodium & CLI",
+  "workspaces": [
+    "packages/core",
+    "packages/cli",
+    "packages/extension"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build": "npm run build --workspace=@reqmcp/core && npm run build --workspace=@reqmcp/cli && npm run build --workspace=reqmcp-studio",
+    "typecheck": "tsc -p packages/core/tsconfig.json --emitDeclarationOnly && tsc --noEmit -p packages/core/tsconfig.json && tsc --noEmit -p packages/cli/tsconfig.json && tsc --noEmit -p packages/extension/tsconfig.json && tsc --noEmit -p test/tsconfig.json",
+    "build:tests": "tsc -p test/tsconfig.json",
+    "generate:icon": "node packages/extension/scripts/generate-icon.mjs",
+    "package:vsix": "npm run generate:icon && npm run build && node packages/extension/scripts/package-vsix.mjs",
+    "test": "npm run package:vsix && npm run build:tests && node --test dist-test/test/*.test.js",
+    "reqmcp": "node packages/cli/dist/bin.js"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.7.2"
+  }
+}

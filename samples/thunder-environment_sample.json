@@ -1,0 +1,9 @@
+{
+  "clientName": "Thunder Client",
+  "environmentName": "Staging",
+  "data": [
+    { "name": "BASE_URL", "value": "https://staging.example.com" },
+    { "name": "API_TOKEN", "value": "sk-live-thunder-secret-token-999999" },
+    { "name": "REGION", "value": "ap-southeast-1" }
+  ]
+}

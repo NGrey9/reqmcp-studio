@@ -1,0 +1,54 @@
+{
+  "info": {
+    "_postman_id": "pm-sample-001",
+    "name": "Users & GraphQL v2.1",
+    "description": "Sample Postman Collection v2.1 export",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "BASE_URL", "value": "http://127.0.0.1:8787" },
+    { "key": "API_SECRET", "value": "sk-live-postman-do-not-commit-123456" }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      { "key": "token", "value": "{{API_SECRET}}", "type": "string" }
+    ]
+  },
+  "item": [
+    {
+      "name": "Users",
+      "item": [
+        {
+          "name": "Get Profile",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "X-Client", "value": "reqmcp-test" }
+            ],
+            "url": {
+              "raw": "{{BASE_URL}}/v1/profile?expand=teams",
+              "query": [
+                { "key": "expand", "value": "teams" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "GraphQL Viewer",
+          "request": {
+            "method": "POST",
+            "url": "{{BASE_URL}}/graphql",
+            "body": {
+              "mode": "graphql",
+              "graphql": {
+                "query": "query ($id: ID!) { user(id: $id) { id name } }",
+                "variables": "{\"id\":\"u_42\"}"
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

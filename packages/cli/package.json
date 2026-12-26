@@ -1,0 +1,17 @@
+{
+  "name": "@reqmcp/cli",
+  "version": "1.0.0",
+  "description": "Headless Git-native API, OpenAPI contract diff, and MCP server test CLI.",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "reqmcp": "./dist/bin.js"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@reqmcp/core": "1.0.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json"
+  }
+}
