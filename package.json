@@ -17,7 +17,8 @@
     "build:tests": "tsc -p test/tsconfig.json",
     "generate:icon": "node packages/extension/scripts/generate-icon.mjs",
     "package:vsix": "npm run generate:icon && npm run build && node packages/extension/scripts/package-vsix.mjs",
-    "test": "npm run package:vsix && npm run build:tests && node --test dist-test/test/*.test.js",
+    "test": "npm run package:vsix && npm run build:tests && node --test dist-test/test/*.test.js tests/verify-docs.test.mjs",
+    "test:docs": "node --test tests/verify-docs.test.mjs",
     "reqmcp": "node packages/cli/dist/bin.js"
   },
   "devDependencies": {

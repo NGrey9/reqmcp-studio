@@ -3,179 +3,513 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self';" />
   <title>ReqMCP Studio — Git-Native API, OpenAPI &amp; Native MCP Inspector for VS Code, Cursor &amp; VSCodium</title>
-  <meta name="description" content="Zero-paywall Git-native REST, GraphQL, OpenAPI 3.x Contract Diff &amp; Native MCP Server Inspector for VS Code, Cursor, VSCodium, Windsurf &amp; WSL. 1-click Thunder Client &amp; Postman import." />
+  <meta name="description" content="Try ReqMCP Studio in 5 seconds in your browser: convert Postman &amp; Thunder Client collections with automatic Secret Leak Guard, diff MCP tools &amp; OpenAPI 3.x with SARIF 2.1.0, and calculate exact team ROI." />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <link rel="stylesheet" href="./styles.css" />
+  <script defer src="./app.js"></script>
 </head>
 <body>
-  <nav class="topbar">
+  <nav class="topbar" aria-label="Primary navigation">
     <div class="container topbar-inner">
       <a class="logo" href="./index.html">
-        <span class="logo-mark">&gt;_</span>
+        <span class="logo-mark" aria-hidden="true">&gt;_</span>
         <span>ReqMCP Studio</span>
       </a>
       <div class="nav-links">
+        <a href="#playground">Live Playground</a>
         <a href="#features">Features</a>
-        <a href="#compare">vs Thunder Client</a>
+        <a href="#compare">Compare</a>
         <a href="#pricing">Pricing</a>
+        <a href="https://github.com/NGrey9/reqmcp-studio/releases/tag/v1.0.0" rel="noopener noreferrer">v1.0.0 Release</a>
         <a href="https://github.com/NGrey9/reqmcp-studio" rel="noopener noreferrer">GitHub</a>
-        <a href="./privacy.html">Privacy</a>
-        <a class="btn btn-primary" href="#pricing">Get Started Free</a>
+        <a class="btn btn-primary btn-sm" href="https://buy.polar.sh/polar_cl_h5maDK7K2JyWm8ktN55I0OWttdWpZ0AmDSzwc0XtGQt" data-polar-checkout="indie-pro" data-polar-product-id="64ebc687-cb3e-4521-b8bd-a2f092789e53" rel="noopener noreferrer">Buy Pro — $29</a>
       </div>
     </div>
   </nav>
 
   <header class="hero container">
-    <span class="eyebrow">VS Code · Cursor · VSCodium · Windsurf · WSL · CLI</span>
+    <span class="eyebrow">v1.0.0 LIVE · VS Code · Cursor · VSCodium · Windsurf · WSL · Headless CLI</span>
     <h1>The Git-Native API &amp; MCP Server Studio Without Per-IDE Paywalls</h1>
     <p class="lead">
       Store REST, GraphQL &amp; Model Context Protocol (MCP) tests cleanly inside your repository (<code>.reqmcp/*.reqmcp.json</code>).
-      Inspect live <code>stdio</code> &amp; Streamable HTTP MCP servers, catch breaking OpenAPI 3.x diffs in CI, and migrate from Thunder Client or Postman in one click.
+      Block leaked secrets before Git commits, catch breaking MCP <code>tools/list</code> &amp; OpenAPI 3.x changes in CI with SARIF 2.1.0, and migrate from Thunder Client or Postman in 5 seconds below.
     </p>
     <div class="hero-actions">
-      <a class="btn btn-primary" href="#pricing">Install Free Core ($0 Forever)</a>
-      <a class="btn btn-secondary" href="#compare">See Thunder Client Comparison</a>
+      <a class="btn btn-primary" href="#playground">Try 5-Second Playground</a>
+      <a class="btn btn-secondary" href="https://github.com/NGrey9/reqmcp-studio/releases/tag/v1.0.0" rel="noopener noreferrer">Download v1.0.0 (.vsix)</a>
+      <a class="btn btn-secondary" href="https://open-vsx.org/extension/ngrey9-studio/reqmcp-studio" rel="noopener noreferrer">Install on Open VSX</a>
+      <a class="btn btn-ghost" href="#pricing">Compare $0 / $29 / $49/yr</a>
     </div>
-
-    <div class="code-banner">
-      <div><span class="comment"># 1-click migration from Thunder Client or Postman v2.1 (auto-strips secrets)</span></div>
-      <div><span class="cmd">$ reqmcp import --from thunder thunder-collection_api.json</span></div>
-      <br />
-      <div><span class="comment"># Inspect any local stdio or Streamable HTTP MCP server right from your repo</span></div>
-      <div><span class="cmd">$ reqmcp mcp-inspect --cmd "node ./mcp-server.mjs" --call search_docs --args '{"q":"auth"}'</span></div>
-      <br />
-      <div><span class="comment"># Gate pull requests against breaking OpenAPI 3.x contract changes + JUnit XML</span></div>
-      <div><span class="cmd">$ reqmcp diff openapi-v1.json openapi-v2.json --junit reports/contract-diff.xml</span></div>
+    <div class="trust-strip" aria-label="Product guarantees">
+      <span class="trust-item"><span class="trust-dot" aria-hidden="true"></span>MIT Free Core ($0 Forever)</span>
+      <span class="trust-item"><span class="trust-dot" aria-hidden="true"></span>Zero Telemetry &amp; Zero Cloud Lock-In</span>
+      <span class="trust-item"><span class="trust-dot" aria-hidden="true"></span>Polar.sh Merchant of Record · 14-Day Refund</span>
+      <span class="trust-item"><span class="trust-dot" aria-hidden="true"></span>Works in Cursor, VSCodium, Windsurf &amp; WSL</span>
     </div>
   </header>
 
-  <section id="features" class="band">
-    <div class="container">
-      <h2>Built for Modern API &amp; AI Tool Engineers</h2>
-      <p class="sub">Zero forced cloud sync, zero hidden telemetry, zero subscription fatigue.</p>
-      <div class="grid-3">
-        <div class="card">
-          <h3>Git-Native .reqmcp Collections</h3>
-          <p>Clean, diffable JSON collections right beside your source code. Secrets stay strictly in local <code>.env</code> or VS Code SecretStorage and are actively blocked from leaking into Git.</p>
+  <main>
+    <section id="playground" class="playground-section" aria-label="Interactive zero-install browser playground">
+      <div class="container">
+        <div class="playground-shell">
+          <div class="playground-header">
+            <div class="playground-title-wrap">
+              <h2>Interactive 5-Second Browser Playground</h2>
+              <p>Test real ReqMCP Studio engines right here — paste your own JSON or click a 1-click preset.</p>
+            </div>
+            <span class="privacy-pill">100% Client-Side · 0 Uploads · CSP connect-src 'none'</span>
+          </div>
+
+          <div class="playground-tabs" role="tablist" aria-label="Playground tools">
+            <button type="button" id="tab-btn-converter" class="tab-btn" role="tab" aria-selected="true" aria-controls="panel-converter" data-tab-target="converter" tabindex="0">
+              <span class="tab-title">1. Postman / Thunder → .reqmcp.json + Secret Guard</span>
+              <span class="tab-desc">Convert collections &amp; block raw tokens before Git commit</span>
+            </button>
+            <button type="button" id="tab-btn-diff" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-diff" data-tab-target="diff" tabindex="-1">
+              <span class="tab-title">2. MCP tools/list &amp; OpenAPI Diff + SARIF 2.1.0</span>
+              <span class="tab-desc">Highlight BREAKING changes &amp; preview GitHub Actions SARIF / JUnit</span>
+            </button>
+            <button type="button" id="tab-btn-roi" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-roi" data-tab-target="roi" tabindex="-1">
+              <span class="tab-title">3. Team ROI Calculator &amp; Comparison</span>
+              <span class="tab-desc">Exact integer-cent savings vs Postman &amp; Thunder Client</span>
+            </button>
+          </div>
+
+          <!-- TAB 1: CONVERTER + SECRET LEAK GUARD -->
+          <div id="panel-converter" class="playground-panel" role="tabpanel" aria-labelledby="tab-btn-converter" data-tab-panel="converter">
+            <div class="toolbar">
+              <div class="toolbar-group">
+                <button type="button" id="sample-postman-btn" class="chip-btn is-active">Load Postman v2.1 (with leaked secrets)</button>
+                <button type="button" id="sample-thunder-btn" class="chip-btn">Load Thunder Client (with leaked secrets)</button>
+                <button type="button" id="sample-clean-btn" class="chip-btn">Load Clean GraphQL + REST Sample</button>
+              </div>
+              <div class="toolbar-group">
+                <span id="converter-format-pill" class="status-pill ok">Detected: Postman Collection v2.1</span>
+                <button type="button" id="converter-run-btn" class="btn btn-primary btn-sm">Convert &amp; Scan</button>
+              </div>
+            </div>
+
+            <div class="split-grid">
+              <div class="pane">
+                <div class="pane-head">
+                  <label class="pane-label" for="converter-input">Source Collection JSON (Postman v2.1 or Thunder Client)</label>
+                  <span class="form-hint">Auto-converts as you edit</span>
+                </div>
+                <textarea id="converter-input" class="code-input" spellcheck="false" aria-label="Source Postman v2.1 or Thunder Client JSON"></textarea>
+              </div>
+
+              <div class="pane">
+                <div id="converter-guard-banner" class="guard-banner blocked" role="status" aria-live="polite">
+                  <p id="converter-guard-title" class="guard-title">Secret Leak Guard scanning...</p>
+                  <ul id="converter-guard-list" class="guard-list"></ul>
+                </div>
+
+                <div class="pane-head">
+                  <div class="subtabs" role="tablist" aria-label="Converter output format">
+                    <button type="button" class="subtab-btn" role="tab" aria-selected="true" data-conv-subtab="reqmcp">.reqmcp.json (Git-Safe)</button>
+                    <button type="button" class="subtab-btn" role="tab" aria-selected="false" data-conv-subtab="env">.env.example (Local)</button>
+                  </div>
+                  <div class="toolbar-group">
+                    <button type="button" id="converter-copy-btn" class="btn btn-secondary btn-sm">Copy Output</button>
+                    <button type="button" id="converter-download-btn" class="btn btn-ghost btn-sm">Download .reqmcp.json</button>
+                  </div>
+                </div>
+
+                <div class="subpanel" data-conv-subpanel="reqmcp">
+                  <pre class="code-output"><code id="converter-json-output"></code></pre>
+                </div>
+                <div class="subpanel" data-conv-subpanel="env" hidden>
+                  <pre class="code-output"><code id="converter-env-output"></code></pre>
+                </div>
+              </div>
+            </div>
+
+            <div class="playground-cta">
+              <p class="playground-cta-copy">
+                <strong>Ready for your repo?</strong> Free Core (<code>$0</code> forever) runs 1-click Thunder Client &amp; Postman import plus live <code>SecretLeakError</code> protection right inside VS Code, Cursor &amp; VSCodium.
+              </p>
+              <div class="playground-cta-actions">
+                <a class="btn btn-secondary btn-sm" href="https://github.com/NGrey9/reqmcp-studio/releases/tag/v1.0.0" rel="noopener noreferrer">Download Free Core v1.0.0</a>
+                <a class="btn btn-primary btn-sm" href="https://buy.polar.sh/polar_cl_h5maDK7K2JyWm8ktN55I0OWttdWpZ0AmDSzwc0XtGQt" data-polar-checkout="indie-pro" data-polar-product-id="64ebc687-cb3e-4521-b8bd-a2f092789e53" rel="noopener noreferrer">Buy Indie Pro — $29 Once</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 2: LIVE MCP & OPENAPI DIFF + SARIF 2.1.0 & JUNIT XML -->
+          <div id="panel-diff" class="playground-panel" role="tabpanel" aria-labelledby="tab-btn-diff" data-tab-panel="diff" hidden>
+            <div class="toolbar">
+              <div class="toolbar-group">
+                <button type="button" id="diff-preset-mcp" class="chip-btn is-active">MCP tools/list (Breaking v1 → v2)</button>
+                <button type="button" id="diff-preset-openapi" class="chip-btn">OpenAPI 3.1 Orders API (Breaking v1 → v2)</button>
+                <button type="button" id="diff-preset-safe" class="chip-btn">Non-Breaking Release (CI Exit 0)</button>
+              </div>
+              <div class="toolbar-group">
+                <button type="button" id="diff-run-btn" class="btn btn-primary btn-sm">Run Contract Diff</button>
+              </div>
+            </div>
+
+            <div class="split-grid">
+              <div class="pane">
+                <div class="pane-head">
+                  <label class="pane-label" for="diff-v1-input">Baseline Schema (v1 — main branch)</label>
+                  <span class="form-hint">MCP tools/list or OpenAPI 3.x</span>
+                </div>
+                <textarea id="diff-v1-input" class="code-input code-input-compact" spellcheck="false" aria-label="Baseline v1 JSON schema"></textarea>
+              </div>
+              <div class="pane">
+                <div class="pane-head">
+                  <label class="pane-label" for="diff-v2-input">Candidate Schema (v2 — pull request)</label>
+                  <span class="form-hint">Edit either side to re-diff live</span>
+                </div>
+                <textarea id="diff-v2-input" class="code-input code-input-compact" spellcheck="false" aria-label="Candidate v2 JSON schema"></textarea>
+              </div>
+            </div>
+
+            <div class="diff-summary-bar" role="status" aria-live="polite">
+              <div class="toolbar-group">
+                <span id="diff-mode-pill" class="status-pill info">MCP tools/list Schema Diff</span>
+                <span id="diff-gate-pill" class="status-pill fail">CI EXIT 1 — FAIL</span>
+                <span id="diff-counts-pill" class="status-pill warn">0 BREAKING · 0 NON-BREAKING</span>
+              </div>
+              <div class="toolbar-group">
+                <div class="subtabs" role="tablist" aria-label="Diff report view">
+                  <button type="button" class="subtab-btn" role="tab" aria-selected="true" data-diff-subtab="findings">Diff Findings</button>
+                  <button type="button" class="subtab-btn" role="tab" aria-selected="false" data-diff-subtab="sarif">SARIF 2.1.0</button>
+                  <button type="button" class="subtab-btn" role="tab" aria-selected="false" data-diff-subtab="junit">JUnit XML</button>
+                  <button type="button" class="subtab-btn" role="tab" aria-selected="false" data-diff-subtab="gha">GitHub Actions</button>
+                </div>
+                <button type="button" id="diff-copy-btn" class="btn btn-secondary btn-sm">Copy Active Report</button>
+              </div>
+            </div>
+
+            <div class="pane">
+              <div class="subpanel" data-diff-subpanel="findings">
+                <div id="diff-findings-list" class="diff-findings-list"></div>
+              </div>
+              <div class="subpanel" data-diff-subpanel="sarif" hidden>
+                <pre class="code-output"><code id="diff-sarif-output"></code></pre>
+              </div>
+              <div class="subpanel" data-diff-subpanel="junit" hidden>
+                <pre class="code-output"><code id="diff-junit-output"></code></pre>
+              </div>
+              <div class="subpanel" data-diff-subpanel="gha" hidden>
+                <pre class="code-output"><code id="diff-gha-output"></code></pre>
+              </div>
+            </div>
+
+            <div class="playground-cta">
+              <p class="playground-cta-copy">
+                <strong>Stop breaking AI agents &amp; API clients on merge.</strong> Unlock local MCP &amp; OpenAPI contract diff with <strong>Indie Pro ($29 once)</strong>, or run unlimited GitHub Actions SARIF &amp; JUnit gates for your whole org with <strong>Team CI Pack ($49/yr)</strong>.
+              </p>
+              <div class="playground-cta-actions">
+                <a class="btn btn-primary btn-sm" href="https://buy.polar.sh/polar_cl_h5maDK7K2JyWm8ktN55I0OWttdWpZ0AmDSzwc0XtGQt" data-polar-checkout="indie-pro" data-polar-product-id="64ebc687-cb3e-4521-b8bd-a2f092789e53" rel="noopener noreferrer">Buy Indie Pro — $29 Once</a>
+                <a class="btn btn-secondary btn-sm" href="https://buy.polar.sh/polar_cl_TtNUjskS84qjLJT0QkDkOc2zecuk8UCSAyBel0FlSPy" data-polar-checkout="team-ci" data-polar-product-id="a89c41f5-bc05-4693-bab3-49bea8026cab" rel="noopener noreferrer">Get Team CI Pack — $49/yr</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 3: TEAM ROI CALCULATOR & COMPARISON -->
+          <div id="panel-roi" class="playground-panel" role="tabpanel" aria-labelledby="tab-btn-roi" data-tab-panel="roi" hidden>
+            <div class="roi-layout">
+              <div class="pane">
+                <div class="form-field">
+                  <label class="form-label" for="roi-competitor">
+                    <span>Current API Client Plan</span>
+                    <span class="form-hint">Per-seat monthly billing</span>
+                  </label>
+                  <select id="roi-competitor" class="select-input">
+                    <option value="postman-pro" selected>Postman Professional ($29 / seat / mo)</option>
+                    <option value="postman-basic">Postman Basic ($14 / seat / mo)</option>
+                    <option value="thunder-enterprise">Thunder Client Enterprise ($16 / seat / mo)</option>
+                    <option value="thunder-business">Thunder Client Business ($9 / seat / mo)</option>
+                    <option value="thunder-starter">Thunder Client Starter ($3 / seat / mo)</option>
+                  </select>
+                </div>
+
+                <div class="form-field">
+                  <label class="form-label" for="roi-devs-number">
+                    <span>Developers on Your Team</span>
+                    <span class="form-hint">1 to 10,000 seats</span>
+                  </label>
+                  <div class="range-row">
+                    <input id="roi-devs-range" class="range-input" type="range" min="1" max="200" value="10" aria-label="Team size slider" />
+                    <input id="roi-devs-number" class="number-input" type="number" min="1" max="10000" value="10" aria-label="Exact number of developers" />
+                  </div>
+                  <div class="preset-row" role="group" aria-label="Quick team sizes">
+                    <button type="button" class="chip-btn" data-roi-seats="1">1 Solo</button>
+                    <button type="button" class="chip-btn" data-roi-seats="5">5 Startup</button>
+                    <button type="button" class="chip-btn is-active" data-roi-seats="10">10 Team</button>
+                    <button type="button" class="chip-btn" data-roi-seats="25">25 Scale</button>
+                    <button type="button" class="chip-btn" data-roi-seats="50">50 Org</button>
+                  </div>
+                </div>
+
+                <div class="form-field">
+                  <span class="form-label">Comparison Window</span>
+                  <div class="toolbar-group">
+                    <button type="button" id="roi-horizon-1" class="chip-btn is-active">1-Year TCO</button>
+                    <button type="button" id="roi-horizon-3" class="chip-btn">3-Year TCO</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pane">
+                <div class="roi-metrics" aria-live="polite">
+                  <div class="metric-card">
+                    <div class="metric-label">Current Tool Spend</div>
+                    <div id="roi-incumbent-val" class="metric-value">$3,480.00</div>
+                    <div id="roi-incumbent-sub" class="metric-sub">Postman Professional · 10 seats / yr</div>
+                  </div>
+                  <div class="metric-card">
+                    <div class="metric-label">ReqMCP Studio Cost</div>
+                    <div id="roi-reqmcp-val" class="metric-value">$49.00</div>
+                    <div id="roi-reqmcp-sub" class="metric-sub">Team CI Pack ($49.00/yr unlimited seats)</div>
+                  </div>
+                  <div class="metric-card highlight">
+                    <div class="metric-label">Net USD Saved</div>
+                    <div id="roi-savings-val" class="metric-value">$3,431.00</div>
+                    <div id="roi-savings-sub" class="metric-sub">3-year cumulative savings: $10,293.00</div>
+                  </div>
+                  <div class="metric-card">
+                    <div class="metric-label">Cost Reduction</div>
+                    <div id="roi-reduction-val" class="metric-value">98.5%</div>
+                    <div id="roi-reduction-sub" class="metric-sub">Pays back in ~6 day(s)</div>
+                  </div>
+                </div>
+
+                <div class="meter-block">
+                  <div class="meter-row">
+                    <div class="meter-head">
+                      <span id="roi-meter-inc-label">Postman Professional (10 seats)</span>
+                      <strong id="roi-meter-inc-amt">$3,480.00</strong>
+                    </div>
+                    <progress class="cost-meter incumbent" value="100" max="100" aria-label="Current tool cost baseline"></progress>
+                  </div>
+                  <div class="meter-row">
+                    <div class="meter-head">
+                      <span id="roi-meter-req-label">ReqMCP Team CI Pack (Flat Unlimited)</span>
+                      <strong id="roi-meter-req-amt">$49.00</strong>
+                    </div>
+                    <progress id="roi-meter-req-progress" class="cost-meter reqmcp" value="2" max="100" aria-label="ReqMCP Studio relative cost"></progress>
+                  </div>
+                  <p id="roi-formula" class="roi-formula"></p>
+                </div>
+              </div>
+            </div>
+
+            <div class="playground-cta">
+              <p class="playground-cta-copy">
+                <strong>Zero per-seat tax, forever.</strong> Pay <strong>$29 once</strong> as a solo developer or <strong>$49/yr flat</strong> for your entire engineering organization and unlimited CI pipelines.
+              </p>
+              <div class="playground-cta-actions">
+                <a class="btn btn-primary btn-sm" href="https://buy.polar.sh/polar_cl_h5maDK7K2JyWm8ktN55I0OWttdWpZ0AmDSzwc0XtGQt" data-polar-checkout="indie-pro" data-polar-product-id="64ebc687-cb3e-4521-b8bd-a2f092789e53" rel="noopener noreferrer">Buy Indie Pro — $29 Once</a>
+                <a class="btn btn-secondary btn-sm" href="https://buy.polar.sh/polar_cl_TtNUjskS84qjLJT0QkDkOc2zecuk8UCSAyBel0FlSPy" data-polar-checkout="team-ci" data-polar-product-id="a89c41f5-bc05-4693-bab3-49bea8026cab" rel="noopener noreferrer">Get Team CI Pack — $49/yr</a>
+              </div>
+            </div>
+          </div>
         </div>
-        <div class="card">
-          <h3>Native MCP Server Inspector</h3>
-          <p>Spawn <code>stdio</code> MCP servers or connect via Streamable HTTP (JSON &amp; SSE). Inspect <code>tools</code>, <code>resources</code>, <code>prompts</code>, invoke <code>tools/call</code>, and audit raw JSON-RPC wire traces with zero zombie processes.</p>
-        </div>
-        <div class="card">
-          <h3>OpenAPI 3.x Contract Diff</h3>
-          <p>Detect removed endpoints, new required fields, type changes, and narrowed enums as <strong>BREAKING</strong> vs <strong>NON-BREAKING</strong> — plus live response schema validation and SARIF / JUnit CI output.</p>
-        </div>
-        <div class="card">
-          <h3>1-Click Thunder &amp; Postman Import</h3>
-          <p>Bring over folders, headers, auth, bodies, assertions, environments, and <code>{{variables}}</code> from Thunder Client and Postman v2.1 in seconds.</p>
-        </div>
-        <div class="card">
-          <h3>Works Everywhere You Code</h3>
-          <p>Runs smoothly on Visual Studio Code, Cursor, VSCodium, Windsurf, Antigravity, code-server, and Remote WSL — never paywalling your editor choice.</p>
-        </div>
-        <div class="card">
-          <h3>CI-Ready CLI &amp; SSRF Guard</h3>
-          <p>Execute collections headless in GitHub Actions or GitLab CI with <code>reqmcp run --ssrf-guard --junit</code>, accurate TTFB/total latency metrics, and exit codes 0/1.</p>
+
+        <div class="code-banner-wrap">
+          <div class="pane-head">
+            <span class="pane-label">Headless CLI Quick Start (<code>reqmcp</code> — Node.js &gt;= 20)</span>
+            <button type="button" id="cli-copy-btn" class="btn btn-secondary btn-sm">Copy CLI Commands</button>
+          </div>
+          <div class="code-banner">
+            <pre><code id="cli-quickstart-code"><span class="comment"># 1-click migration from Thunder Client or Postman v2.1 (auto-strips secrets)</span>
+<span class="cmd">$ reqmcp import --from thunder thunder-collection_api.json</span>
+
+<span class="comment"># Inspect any local stdio or Streamable HTTP MCP server right from your repo</span>
+<span class="cmd">$ reqmcp mcp-inspect --cmd "node ./mcp-server.mjs" --call search_docs --args '{"q":"auth"}'</span>
+
+<span class="comment"># Gate pull requests against breaking OpenAPI 3.x / MCP changes + SARIF &amp; JUnit</span>
+<span class="cmd">$ reqmcp diff openapi-v1.json openapi-v2.json --sarif reports/diff.sarif.json --junit reports/contract-diff.xml</span></code></pre>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="compare" class="band">
-    <div class="container">
-      <h2>Why Developers Switch from Thunder Client</h2>
-      <p class="sub">Core local developer workflows belong in your Git repository, not behind a per-seat monthly paywall.</p>
-      <table class="compare">
-        <thead>
-          <tr>
-            <th>Capability</th>
-            <th>ReqMCP Studio</th>
-            <th>Thunder Client (Free)</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Works in Cursor, VSCodium, Windsurf &amp; WSL</td>
-            <td class="yes">Free Forever ($0)</td>
-            <td class="no">Blocked — Paid Subscription Required</td>
-          </tr>
-          <tr>
-            <td>Git-Native Collections in Repository</td>
-            <td class="yes">Free Forever ($0)</td>
-            <td class="no">Paid Tier ($3–$16/user/mo)</td>
-          </tr>
-          <tr>
-            <td>Native MCP Server Inspector (stdio + HTTP)</td>
-            <td class="yes">Built-In &amp; Free Core</td>
-            <td class="no">Not Available</td>
-          </tr>
-          <tr>
-            <td>OpenAPI 3.x Breaking-Change Diff + SARIF/JUnit</td>
-            <td class="yes">$29 One-Time / $49/yr Team CI</td>
-            <td class="no">Not Available</td>
-          </tr>
-          <tr>
-            <td>Automatic Secret-Leak Guard before Git Save</td>
-            <td class="yes">Built-In</td>
-            <td class="no">Manual</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <section id="pricing" class="band">
-    <div class="container">
-      <h2>Simple, Honest Pricing — Zero Per-Seat Tax</h2>
-      <p class="sub">Published &amp; operated by <strong>VeriStack Studio (ngrey9-studio)</strong>. Payments &amp; global VAT/Sales Tax are securely processed by <strong>Polar.sh</strong> (Merchant of Record). Covered by a 14-day refund policy.</p>
-      <div class="pricing-grid">
-        <div class="price-card">
-          <div class="price-tier">Free Core</div>
-          <div class="price-amount">$0</div>
-          <div class="price-sub">Free forever · MIT Core · No account required</div>
-          <ul class="price-list">
-            <li>Unlimited local Git collections (.reqmcp &amp; .http)</li>
-            <li>VS Code, Cursor, VSCodium, Windsurf &amp; WSL</li>
-            <li>REST &amp; GraphQL runner + assertions</li>
-            <li>Native MCP Server Inspector (stdio &amp; HTTP)</li>
-            <li>1-click Thunder Client &amp; Postman v2.1 import</li>
-            <li>Local .env &amp; SecretStorage zero-leak masking</li>
-          </ul>
-          <a class="btn btn-secondary" href="https://github.com/NGrey9/reqmcp-studio" rel="noopener noreferrer">Get Free Core on GitHub / Open VSX</a>
-        </div>
-
-        <div class="price-card featured">
-          <div class="price-tier">Indie Pro</div>
-          <div class="price-amount">$29</div>
-          <div class="price-sub">One-time payment · v1.x lifetime license · No subscription</div>
-          <ul class="price-list">
-            <li>Everything in Free Core</li>
-            <li>OpenAPI 3.0 / 3.1 Breaking-Change Contract Diff</li>
-            <li>MCP Tool Schema Breaking-Change Diff</li>
-            <li>Live Response vs OpenAPI Schema Validation</li>
-            <li>Multi-language Codegen (curl, fetch, Python, Rust)</li>
-            <li>Instant Polar.sh License Key (<code>REQMCP-</code>) delivered by email</li>
-          </ul>
-          <a class="btn btn-primary" data-polar-checkout="indie-pro" data-polar-product-id="64ebc687-cb3e-4521-b8bd-a2f092789e53" href="https://buy.polar.sh/polar_cl_h5maDK7K2JyWm8ktN55I0OWttdWpZ0AmDSzwc0XtGQt" rel="noopener noreferrer">Buy Indie Pro — $29 Once</a>
-        </div>
-
-        <div class="price-card">
-          <div class="price-tier">Team CI Pack</div>
-          <div class="price-amount">$49<span style="font-size:18px;font-weight:500;color:var(--muted);">/yr</span></div>
-          <div class="price-sub">Unlimited seats &amp; repos · Flat annual price</div>
-          <ul class="price-list">
-            <li>Everything in Indie Pro for your entire engineering team</li>
-            <li>Unlimited headless CLI runners in GitHub Actions / GitLab CI</li>
-            <li>JUnit XML &amp; SARIF 2.1.0 Code Scanning exports</li>
-            <li>CI SSRF Guard &amp; automated PR contract gates</li>
-            <li>Instant Polar.sh Team License Key (<code>REQMCP-TEAM-</code>) + VAT/GST invoices</li>
-          </ul>
-          <a class="btn btn-secondary" data-polar-checkout="team-ci" data-polar-product-id="a89c41f5-bc05-4693-bab3-49bea8026cab" href="https://buy.polar.sh/polar_cl_TtNUjskS84qjLJT0QkDkOc2zecuk8UCSAyBel0FlSPy" rel="noopener noreferrer">Get Team CI Pack — $49/yr</a>
+    <section id="features" class="band">
+      <div class="container">
+        <h2>Built for Modern API &amp; AI Tool Engineers</h2>
+        <p class="sub">Zero forced cloud sync, zero hidden telemetry, zero subscription fatigue.</p>
+        <div class="grid-3">
+          <div class="card">
+            <h3>Git-Native .reqmcp Collections</h3>
+            <p>Clean, diffable JSON collections right beside your source code. Secrets stay strictly in local <code>.env</code> or VS Code OS SecretStorage and are actively blocked from leaking into Git via <code>SecretLeakError</code>.</p>
+          </div>
+          <div class="card">
+            <h3>Native MCP Server Inspector</h3>
+            <p>Spawn local <code>stdio</code> MCP servers (zero-zombie teardown) or connect via Streamable HTTP (JSON &amp; SSE with <code>Mcp-Session-Id</code>). Inspect <code>tools</code>, <code>resources</code>, <code>prompts</code>, invoke <code>tools/call</code>, and audit raw JSON-RPC wire traces.</p>
+          </div>
+          <div class="card">
+            <h3>OpenAPI 3.x &amp; MCP Contract Diff</h3>
+            <p>Detect removed endpoints, removed MCP tools, new required fields, type changes, and narrowed enums as <strong>BREAKING</strong> vs <strong>NON-BREAKING</strong> — plus live response schema validation and SARIF 2.1.0 / JUnit XML CI output.</p>
+          </div>
+          <div class="card">
+            <h3>1-Click Thunder &amp; Postman Import</h3>
+            <p>Bring over folders, headers, auth, bodies, assertions, environments, and <code>{{variables}}</code> from Thunder Client and Postman v2.1 in seconds while stripping literal secrets automatically.</p>
+          </div>
+          <div class="card">
+            <h3>Works Everywhere You Code</h3>
+            <p>Runs smoothly on Visual Studio Code, Cursor, VSCodium, Windsurf, Antigravity, code-server, and Remote WSL — never paywalling your editor choice.</p>
+          </div>
+          <div class="card">
+            <h3>CI-Ready CLI &amp; SSRF Guard</h3>
+            <p>Execute collections headless in GitHub Actions or GitLab CI with <code>reqmcp run --ssrf-guard --junit</code>, accurate TTFB/total latency metrics, redirect SSRF protection, and exit codes 0/1.</p>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+
+    <section id="compare" class="band">
+      <div class="container">
+        <h2>Direct Comparison: ReqMCP Studio vs Postman &amp; Thunder Client</h2>
+        <p class="sub">Core local developer workflows belong in your Git repository, not behind a per-seat monthly paywall.</p>
+        <div class="table-wrap">
+          <table class="compare">
+            <thead>
+              <tr>
+                <th>Capability</th>
+                <th>ReqMCP Studio</th>
+                <th>Thunder Client (Free)</th>
+                <th>Postman (Paid Teams)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Works in Cursor, VSCodium, Windsurf &amp; WSL</td>
+                <td class="yes">Free Forever ($0)</td>
+                <td class="no">Blocked — Paid Subscription Required</td>
+                <td class="partial">Standalone Heavy Electron App</td>
+              </tr>
+              <tr>
+                <td>Git-Native Collections in Repository (0 Cloud Sync)</td>
+                <td class="yes">Free Forever ($0)</td>
+                <td class="no">Paid Tier ($3–$16/user/mo)</td>
+                <td class="no">Cloud-First ($14–$29/seat/mo)</td>
+              </tr>
+              <tr>
+                <td>Native MCP Server Inspector (stdio + Streamable HTTP)</td>
+                <td class="yes">Built-In &amp; Free Core</td>
+                <td class="no">Not Available</td>
+                <td class="partial">Cloud-Tied / Paid Plans</td>
+              </tr>
+              <tr>
+                <td>OpenAPI 3.x &amp; MCP Breaking-Change Diff + SARIF/JUnit</td>
+                <td class="yes">$29 One-Time / $49/yr Team CI</td>
+                <td class="no">Not Available</td>
+                <td class="no">Not Built-In for MCP</td>
+              </tr>
+              <tr>
+                <td>Automatic Secret-Leak Guard before Git Save</td>
+                <td class="yes">Built-In (SecretLeakError)</td>
+                <td class="no">Manual</td>
+                <td class="partial">Cloud Secret Scanner Only</td>
+              </tr>
+              <tr>
+                <td>10-Developer Team Annual Cost</td>
+                <td class="yes">$49/yr Flat (Unlimited Seats)</td>
+                <td class="no">$1,080–$1,920/yr</td>
+                <td class="no">$1,680–$3,480/yr</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing" class="band">
+      <div class="container">
+        <h2>Simple, Honest Pricing — Zero Per-Seat Tax</h2>
+        <p class="sub">Published &amp; operated by <strong>VeriStack Studio (ngrey9-studio)</strong>. Payments, instant license keys, and global VAT/Sales Tax are securely processed by <strong>Polar.sh</strong> (Merchant of Record). Backed by a <a href="./refund.html">14-day money-back guarantee</a>.</p>
+        <div class="pricing-grid">
+          <div class="price-card">
+            <div class="price-tier-row">
+              <div class="price-tier">Free Core</div>
+              <span class="price-badge">MIT Open Source</span>
+            </div>
+            <div class="price-amount">$0</div>
+            <div class="price-sub">Free forever · No account · 100% offline</div>
+            <ul class="price-list">
+              <li>Unlimited local Git collections (.reqmcp &amp; .http)</li>
+              <li>VS Code, Cursor, VSCodium, Windsurf &amp; WSL</li>
+              <li>REST &amp; GraphQL runner + TTFB metrics &amp; assertions</li>
+              <li>Native MCP Server Inspector (stdio &amp; Streamable HTTP)</li>
+              <li>1-click Thunder Client &amp; Postman v2.1 import</li>
+              <li>Local .env &amp; SecretStorage zero-leak guard</li>
+            </ul>
+            <a class="btn btn-secondary" href="https://github.com/NGrey9/reqmcp-studio/releases/tag/v1.0.0" rel="noopener noreferrer">Download Free Core v1.0.0</a>
+          </div>
+
+          <div class="price-card featured">
+            <div class="price-tier-row">
+              <div class="price-tier">Indie Pro</div>
+              <span class="price-badge">Most Popular · One-Time</span>
+            </div>
+            <div class="price-amount">$29</div>
+            <div class="price-sub">One-time payment · v1.x lifetime license · No subscription</div>
+            <ul class="price-list">
+              <li>Everything in Free Core</li>
+              <li>OpenAPI 3.0 / 3.1 Breaking-Change Contract Diff</li>
+              <li>MCP Tool Schema Breaking-Change Diff</li>
+              <li>Live Response vs OpenAPI Schema Validation</li>
+              <li>Multi-language Codegen (curl, fetch, Python, Rust)</li>
+              <li>Instant Polar.sh License Key (<code>REQMCP-</code>) by email</li>
+            </ul>
+            <a class="btn btn-primary" data-polar-checkout="indie-pro" data-polar-product-id="64ebc687-cb3e-4521-b8bd-a2f092789e53" href="https://buy.polar.sh/polar_cl_h5maDK7K2JyWm8ktN55I0OWttdWpZ0AmDSzwc0XtGQt" rel="noopener noreferrer">Buy Indie Pro — $29 Once</a>
+          </div>
+
+          <div class="price-card">
+            <div class="price-tier-row">
+              <div class="price-tier">Team CI Pack</div>
+              <span class="price-badge">Unlimited Seats</span>
+            </div>
+            <div class="price-amount">$49<span class="price-unit">/yr</span></div>
+            <div class="price-sub">Unlimited seats &amp; repos · Flat annual price</div>
+            <ul class="price-list">
+              <li>Everything in Indie Pro for your entire engineering team</li>
+              <li>Unlimited headless CLI runners in GitHub Actions / GitLab CI</li>
+              <li>JUnit XML &amp; SARIF 2.1.0 Code Scanning exports</li>
+              <li>CI SSRF Guard &amp; automated PR contract gates</li>
+              <li>Instant Polar.sh Team License Key (<code>REQMCP-TEAM-</code>) + VAT/GST invoices</li>
+            </ul>
+            <a class="btn btn-secondary" data-polar-checkout="team-ci" data-polar-product-id="a89c41f5-bc05-4693-bab3-49bea8026cab" href="https://buy.polar.sh/polar_cl_TtNUjskS84qjLJT0QkDkOc2zecuk8UCSAyBel0FlSPy" rel="noopener noreferrer">Get Team CI Pack — $49/yr</a>
+          </div>
+        </div>
+
+        <p class="price-footnote">
+          <strong>Transparent Offline-First Licensing:</strong> Free Core never makes external calls. Optional Pro/Team keys validate solely against Polar.sh using Organization ID <code>dec0b75b-9869-4367-b52f-c90953d40fde</code>. Install directly from <a href="https://open-vsx.org/extension/ngrey9-studio/reqmcp-studio" rel="noopener noreferrer">Open VSX</a>, <a href="https://marketplace.visualstudio.com/items?itemName=ngrey9-studio.reqmcp-studio" rel="noopener noreferrer">VS Code Marketplace</a>, or <a href="https://github.com/NGrey9/reqmcp-studio/releases/tag/v1.0.0" rel="noopener noreferrer">GitHub Release v1.0.0</a>.
+        </p>
+      </div>
+    </section>
+
+    <section id="faq" class="band">
+      <div class="container">
+        <h2>Technical &amp; Licensing FAQ</h2>
+        <p class="sub">Straight answers for engineers evaluating ReqMCP Studio.</p>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Does the browser playground above upload my pasted Postman, Thunder Client, or OpenAPI JSON?</summary>
+            <p>Never. Every tab executes 100% client-side in your browser, enforced by a strict Content Security Policy with <code>connect-src 'none'</code>. Zero bytes leave your device.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Does Free Core ever expire or block Cursor, VSCodium, Windsurf, or WSL?</summary>
+            <p>No. Free Core is MIT-licensed and remains free permanently across VS Code, Cursor, VSCodium, Windsurf, Antigravity, code-server, and Remote WSL with no account required.</p>
+          </details>
+          <details class="faq-item">
+            <summary>When should I pick $29 Indie Pro vs $49/yr Team CI Pack?</summary>
+            <p>Pick <strong>Indie Pro ($29 one-time)</strong> if you are an individual engineer who wants local OpenAPI 3.x &amp; MCP tool breaking-change diff, live schema validation, and codegen across all your machines forever for v1.x. Pick <strong>Team CI Pack ($49/yr flat)</strong> if you have 2+ developers or want unlimited headless CI runners with SARIF 2.1.0 &amp; JUnit XML PR gates.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How does the 14-day refund policy work?</summary>
+            <p>All first-time purchases via Polar.sh are eligible for a full 100% refund within 14 calendar days — just email <a href="mailto:nguyennhanqng123@gmail.com">nguyennhanqng123@gmail.com</a> with your Polar.sh order ID. See our full <a href="./refund.html">Refund Policy</a>.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
 
   <footer>
     <div class="container footer-inner">
@@ -184,6 +518,7 @@
         <a href="./privacy.html">Privacy Policy</a>
         <a href="./terms.html">Terms of Service</a>
         <a href="./refund.html">Refund Policy</a>
+        <a href="https://github.com/NGrey9/reqmcp-studio/releases/tag/v1.0.0" rel="noopener noreferrer">Release v1.0.0</a>
         <a href="https://github.com/NGrey9/reqmcp-studio" rel="noopener noreferrer">GitHub</a>
         <a href="mailto:nguyennhanqng123@gmail.com">nguyennhanqng123@gmail.com</a>
       </div>

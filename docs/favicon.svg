@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="ReqMCP Studio">
+  <defs>
+    <linearGradient id="reqmcp-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10b981" />
+      <stop offset="100%" stop-color="#38bdf8" />
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#070d19" stroke="url(#reqmcp-grad)" stroke-width="3" />
+  <rect x="7" y="7" width="50" height="50" rx="10" fill="url(#reqmcp-grad)" fill-opacity="0.14" />
+  <path d="M17 22 L31 32 L17 42" fill="none" stroke="#10b981" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
+  <line x1="34" y1="42" x2="48" y2="42" stroke="#38bdf8" stroke-width="5.5" stroke-linecap="round" />
+</svg>

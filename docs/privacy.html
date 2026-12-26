@@ -3,15 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self';" />
   <title>Privacy Policy — ReqMCP Studio</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <nav class="topbar">
+  <nav class="topbar" aria-label="Primary navigation">
     <div class="container topbar-inner">
-      <a class="logo" href="./index.html"><span class="logo-mark">&gt;_</span><span>ReqMCP Studio</span></a>
+      <a class="logo" href="./index.html"><span class="logo-mark" aria-hidden="true">&gt;_</span><span>ReqMCP Studio</span></a>
       <div class="nav-links">
         <a href="./index.html">Home</a>
+        <a href="./index.html#playground">Playground</a>
         <a href="./terms.html">Terms</a>
         <a href="./refund.html">Refund Policy</a>
       </div>
@@ -26,8 +29,9 @@
 
       <h2>1. Data We Do NOT Collect</h2>
       <ul>
-        <li>We do <strong>not</strong> collect telemetry, usage analytics, keystrokes, or crash dumps from the VS Code / Open VSX extension or CLI.</li>
+        <li>We do <strong>not</strong> collect telemetry, usage analytics, keystrokes, or crash dumps from the VS Code / Open VSX extension, CLI, or website.</li>
         <li>We do <strong>not</strong> upload or sync your <code>.reqmcp/*.reqmcp.json</code> collections, HTTP/GraphQL requests, response payloads, OpenAPI specs, or MCP server wire traces to any third-party cloud.</li>
+        <li>The interactive browser playground on <code>https://ngrey9.github.io/reqmcp-studio/</code> executes 100% client-side with a strict Content Security Policy (<code>connect-src 'none'</code>) and performs zero network uploads.</li>
         <li>We never read or transmit secrets stored in your local <code>.env</code> files or VS Code OS SecretStorage.</li>
       </ul>
 
