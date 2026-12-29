@@ -4,10 +4,10 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-emerald.svg)](./LICENSE)
 [![Node.js >= 20](https://img.shields.io/badge/Node.js-%3E%3D20-38bdf8.svg)](https://nodejs.org/)
-[![Open VSX](https://img.shields.io/badge/Open%20VSX-ngrey9--studio.reqmcp--studio-a855f7.svg)](https://open-vsx.org/extension/ngrey9-studio/reqmcp-studio)
-[![VS Code Marketplace](https://img.shields.io/badge/VS%20Code%20Marketplace-ngrey9--studio.reqmcp--studio-007acc.svg)](https://marketplace.visualstudio.com/items?itemName=ngrey9-studio.reqmcp-studio)
+[![GitHub Release v1.0.0](https://img.shields.io/badge/Release-v1.0.0%20(.vsix)-a855f7.svg)](https://github.com/NGrey9/reqmcp-studio/releases/tag/v1.0.0)
+[![Live Browser Playground](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-007acc.svg)](https://ngrey9.github.io/reqmcp-studio/)
 
-**[Website & Pricing](https://ngrey9.github.io/reqmcp-studio/)** · **[Install on Open VSX](https://open-vsx.org/extension/ngrey9-studio/reqmcp-studio)** · **[Install on VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=ngrey9-studio.reqmcp-studio)** · **[Buy Indie Pro ($29 Once)](https://buy.polar.sh/polar_cl_h5maDK7K2JyWm8ktN55I0OWttdWpZ0AmDSzwc0XtGQt)** · **[Get Team CI Pack ($49/yr)](https://buy.polar.sh/polar_cl_TtNUjskS84qjLJT0QkDkOc2zecuk8UCSAyBel0FlSPy)**
+**[Live 5-Second Playground & Docs](https://ngrey9.github.io/reqmcp-studio/)** · **[Download v1.0.0 (`.vsix`)](https://github.com/NGrey9/reqmcp-studio/releases/tag/v1.0.0)** · **[Buy Indie Pro ($29 Once)](https://buy.polar.sh/polar_cl_h5maDK7K2JyWm8ktN55I0OWttdWpZ0AmDSzwc0XtGQt)** · **[Get Team CI Pack ($49/yr)](https://buy.polar.sh/polar_cl_TtNUjskS84qjLJT0QkDkOc2zecuk8UCSAyBel0FlSPy)**
 
 ---
 
@@ -27,9 +27,14 @@ Modern API and AI tool engineers should not face per-IDE paywalls, forced cloud 
 
 ### IDE Extension (VS Code, Cursor, VSCodium, Windsurf, WSL)
 
-- **Open VSX Registry** *(Cursor, VSCodium, Windsurf, Antigravity, code-server)*: [Install `ngrey9-studio.reqmcp-studio` on Open VSX](https://open-vsx.org/extension/ngrey9-studio/reqmcp-studio)
-- **Visual Studio Code Marketplace**: [Install `ngrey9-studio.reqmcp-studio` on VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=ngrey9-studio.reqmcp-studio)
-- **Install from a built `.vsix` package**:
+- **Pre-Built `.vsix` Release (`v1.0.0` — VS Code, Cursor, VSCodium, Windsurf, WSL):** Download `reqmcp-studio-1.0.0.vsix` directly from **[GitHub Release `v1.0.0`](https://github.com/NGrey9/reqmcp-studio/releases/tag/v1.0.0)** and install with one command:
+  ```bash
+  # Install downloaded v1.0.0 .vsix into VS Code, Cursor, or VSCodium
+  code --install-extension reqmcp-studio-1.0.0.vsix
+  # cursor --install-extension reqmcp-studio-1.0.0.vsix
+  # codium --install-extension reqmcp-studio-1.0.0.vsix
+  ```
+- **Or build `.vsix` locally from source**:
   ```bash
   # Build locally (outputs dist/reqmcp-studio-1.0.0.vsix)
   npm ci
@@ -37,8 +42,6 @@ Modern API and AI tool engineers should not face per-IDE paywalls, forced cloud 
 
   # Install into VS Code, Cursor, or VSCodium
   code --install-extension dist/reqmcp-studio-1.0.0.vsix
-  # cursor --install-extension dist/reqmcp-studio-1.0.0.vsix
-  # codium --install-extension dist/reqmcp-studio-1.0.0.vsix
   ```
 
 ### Migrating from Thunder Client or Postman in 1 Click
@@ -69,7 +72,7 @@ Published and operated by **VeriStack Studio (`ngrey9-studio`)**. Commercial che
 | Multi-language Codegen (`curl`, `fetch`, `Python`, `Rust`) | — | Yes | Yes |
 | Unlimited headless CI/CD runners (GitHub Actions / GitLab CI) | — | — | Yes |
 | JUnit XML & SARIF 2.1.0 Code Scanning exports + CI `--ssrf-guard` | — | — | Yes |
-| **Action** | **[Get Free Core](https://open-vsx.org/extension/ngrey9-studio/reqmcp-studio)** | **[Buy Indie Pro — $29 Once](https://buy.polar.sh/polar_cl_h5maDK7K2JyWm8ktN55I0OWttdWpZ0AmDSzwc0XtGQt)** | **[Get Team CI Pack — $49/yr](https://buy.polar.sh/polar_cl_TtNUjskS84qjLJT0QkDkOc2zecuk8UCSAyBel0FlSPy)** |
+| **Action** | **[Download Free Core v1.0.0 (`.vsix`)](https://github.com/NGrey9/reqmcp-studio/releases/tag/v1.0.0)** | **[Buy Indie Pro — $29 Once](https://buy.polar.sh/polar_cl_h5maDK7K2JyWm8ktN55I0OWttdWpZ0AmDSzwc0XtGQt)** | **[Get Team CI Pack — $49/yr](https://buy.polar.sh/polar_cl_TtNUjskS84qjLJT0QkDkOc2zecuk8UCSAyBel0FlSPy)** |
 
 > **Offline-First Guarantee:** Free Core never requires a license key, account, or outbound network call. Optional Indie Pro / Team CI license keys validate only against Polar.sh using Organization ID `dec0b75b-9869-4367-b52f-c90953d40fde`.
 
